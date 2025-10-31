@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music AI | Upload</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #a770ef, #cf8bf3, #fdb99b);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      animation: float 10s infinite ease-in-out;
+    }
+    .circle:nth-child(1){width:120px;height:120px;top:10%;left:15%;}
+    .circle:nth-child(2){width:180px;height:180px;bottom:15%;right:20%;}
+    .circle:nth-child(3){width:90px;height:90px;top:30%;right:10%;animation-duration:12s;}
+    .circle:nth-child(4){width:70px;height:70px;bottom:25%;left:10%;animation-duration:14s;}
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-25px);} }
+
+    .twinkle {
+      position: absolute;
+      width: 5px; height: 5px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    .twinkle:nth-child(5){top:20%;left:40%;animation-delay:0.5s;}
+    .twinkle:nth-child(6){top:60%;right:30%;animation-delay:1.2s;}
+    .twinkle:nth-child(7){top:40%;left:70%;}
+    @keyframes twinkle { 0%,100%{opacity:0;transform:scale(0.5);} 50%{opacity:1;transform:scale(1.3);} }
+
+    .upload-container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+      width: 420px;
+      text-align: center;
+      color: #4a3f58;
+      z-index: 1;
+    }
+    .upload-container h1 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #7a3de3;
+    }
+    input[type="file"] {
+      display: block;
+      margin: 15px auto;
+      border: 2px dashed #aaa;
+      padding: 12px;
+      border-radius: 10px;
+      width: 90%;
+      cursor: pointer;
+      background: rgba(255,255,255,0.5);
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      background: #a770ef;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #cf8bf3;
+      transform: scale(1.05);
+    }
+    #status {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+    #resultBox {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      display: none;
+      text-align: left;
+    }
+    .result-item { margin-bottom: 10px; }
+    .silence-item { margin-left: 15px; }
+  </style>
+</head>
+<body>
+
+  <!-- Background animation -->
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="twinkle"></div>
+  <div class="twinkle"></div>
+  <div class="twinkle"></div>
+
+  <!-- Upload box -->
+  <div class="upload-container">
+    <h1>🎵 Upload Audio File</h1>
+
+    <input type="file" id="fileInput" accept="audio/*" />
+    <button id="uploadBtn">Upload</button>
+    
+    <div id="status"></div>
+
+    <div id="resultBox">
+      <h2>Analysis Result</h2>
+      <div class="result-item"><strong>Filename:</strong> <span id="resFile"></span></div>
+      <div class="result-item"><strong>File Type:</strong> <span id="resType"></span></div>
+      <div class="result-item"><strong>Duration:</strong> <span id="resDuration"></span></div>
+      <div class="result-item"><strong>Blank Spaces Detected:</strong> <span id="resSilenceCount"></span></div>
+      <div class="result-item" id="silenceListContainer"><strong>Silence Intervals:</strong>
+        <ul id="resSilence"></ul>
+      </div>
+      <div class="result-item"><strong>Total Silence:</strong> <span id="resTotalSilence"></span> sec</div>
+    </div>
+  </div>
+
+  <script src="upload.js"></script>
+</body>
+</html>

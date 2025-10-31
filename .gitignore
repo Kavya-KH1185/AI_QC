@@ -1,0 +1,19 @@
+# Ignore virtual environments
+venv/
+.env/
+
+# Ignore large audio/video files
+*.wav
+*.mp3
+*.mp4
+
+# Ignore system & cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+
+# Ignore IDE folders
+.vscode/
+.idea/
